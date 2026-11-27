@@ -1,0 +1,27 @@
+{
+  "name": "dukaanvoice",
+  "version": "1.0.0",
+  "description": "Smart Voice-Powered Dukaan Khata & Ledger Management System",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test server/tests/*.test.js"
+  },
+  "keywords": [
+    "dukaan",
+    "voice",
+    "khata",
+    "ledger",
+    "gemini",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "better-sqlite3": "^11.1.2"
+  }
+}

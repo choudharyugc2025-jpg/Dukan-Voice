@@ -1,0 +1,80 @@
+.page-view {
+  display: none;
+  padding: 16px;
+}
+
+.page-view.active {
+  display: block;
+}
+
+.phero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.phero h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.phero p {
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+}
+
+.bnav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.bnav-item.active {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.bnav-icon {
+  font-size: 18px;
+}
+
+.bnav-mic-wrap {
+  position: relative;
+  top: -14px;
+}
+
+.mic-fab {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.4);
+  cursor: pointer;
+}

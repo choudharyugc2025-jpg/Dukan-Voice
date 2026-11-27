@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DukaanVoice - डिजिटल खाता और आवाज़ आधारित बहीखाता</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-area">
+      <span class="logo-icon">🏪</span>
+      <h1 class="logo-title">DukaanVoice</h1>
+    </div>
+    <div class="header-actions">
+      <button id="lang-toggle-btn" class="btn-chip" aria-label="Toggle language">HI / EN</button>
+      <div id="mic-status-indicator" class="mic-dot" title="Voice ready"></div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-main">
+    <!-- Home View -->
+    <section id="v-home" class="page-view active">
+      <!-- Injected by js/pages/home.js -->
+    </section>
+
+    <!-- Subpage View (Dynamic router) -->
+    <section id="v-page" class="page-view">
+      <!-- Injected by router.js -->
+    </section>
+
+    <!-- Confirmation Overlay / Card -->
+    <div id="confirm-card-container"></div>
+
+    <!-- Dialog / Modal Container -->
+    <div id="dialog-container"></div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#home" class="bnav-item active" data-page="home">
+      <span class="bnav-icon">🏠</span>
+      <span class="bnav-label">होम</span>
+    </a>
+    <a href="#sales" class="bnav-item" data-page="sales">
+      <span class="bnav-icon">💰</span>
+      <span class="bnav-label">बिक्री</span>
+    </a>
+    <div class="bnav-mic-wrap">
+      <button id="voice-trigger-btn" class="mic-fab" aria-label="बोलो">
+        🎙️
+      </button>
+    </div>
+    <a href="#udhaar" class="bnav-item" data-page="udhaar">
+      <span class="bnav-icon">📒</span>
+      <span class="bnav-label">उधार</span>
+    </a>
+    <a href="#expenses" class="bnav-item" data-page="expenses">
+      <span class="bnav-icon">📉</span>
+      <span class="bnav-label">खर्च</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
