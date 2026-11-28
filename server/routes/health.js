@@ -1,9 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
-// GET /api/health
 router.get('/', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({ ok: true, timestamp: new Date().toISOString() });
 });
 
 module.exports = router;

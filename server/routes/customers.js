@@ -3,23 +3,31 @@ const router = express.Router();
 const { getDb } = require('../db');
 const ledger = require('../services/ledger');
 
-// Customers & Balances
+// GET /api/customers -> balances + customer list
 router.get('/', (req, res) => {
   try {
-    const balances = ledger.balances();
-    res.json({ customers: balances });
+    const customers = ledger.balances();
+    res.json({ customers });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-router.get('/:id/history', (req, res) => {
-  const customerId = req.params.id;
+// GET /api/customers/:name/history
+router.get('/:name/history', (req, res) => {
   const db = getDb();
   if (!db) return res.json({ history: [] });
+
+  const name = req.params.name;
   try {
-    const rows = db.prepare('SELECT * FROM transactions WHERE customer_id = ? ORDER BY created_at DESC').all(customerId);
-    res.json({ customerId, history: rows });
+    const history = db.prepare(`
+      SELECT * FROM transactions
+      WHERE name = ? AND type IN ('credit', 'payment')
+      ORDER BY ts DESC
+    `).all(name);
+
+    const balance = ledger.getCustomerBalance(name);
+    res.json({ customer: name, balance, history });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

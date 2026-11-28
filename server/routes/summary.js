@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const summaryService = require('../services/summary');
 
-// GET /api/summary (today / week / 30d totals, 7-day series, breakdowns)
+// GET /api/summary
 router.get('/', (req, res) => {
   try {
     const data = summaryService.getSummary();
