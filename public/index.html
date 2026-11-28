@@ -1,70 +1,56 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>DukaanVoice - डिजिटल खाता और आवाज़ आधारित बहीखाता</title>
-  <link rel="stylesheet" href="/css/theme.css">
-  <link rel="stylesheet" href="/css/pages.css">
-</head>
-<body>
-  <!-- Header -->
-  <header class="app-header">
-    <div class="logo-area">
-      <span class="logo-icon">🏪</span>
-      <h1 class="logo-title">DukaanVoice</h1>
-    </div>
-    <div class="header-actions">
-      <button id="lang-toggle-btn" class="btn-chip" aria-label="Toggle language">HI / EN</button>
-      <div id="mic-status-indicator" class="mic-dot" title="Voice ready"></div>
-    </div>
-  </header>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DukaanVoice – दुकान की आवाज़</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/pages.css"></head><body>
+<header><div class="bar"><span class="logo"><i data-ic="store" data-s="24"></i></span><div><b class="word">DukaanVoice</b><small>Sharma General Store · दुकान की आवाज़</small></div></div></header>
+<div id="banner" role="alert"></div>
+<main>
+<div class="view" id="v-home">
+<section class="hero">
+  <p class="kick">शुभ लाभ · आज का हिसाब</p>
+  <h1>नमस्ते, Sharma ji 🙏</h1>
+  <p class="lead">Bolkar likhwaiye — hum hisaab rakhenge.</p>
+  <div class="micwrap">
+    <button id="mic" aria-pressed="false" aria-label="Bolkar entry karein — mic dabayein"><i data-ic="mic" data-s="46"></i></button>
+    <div id="mstate" aria-live="polite">Mic dabayein aur boliye</div>
+  </div>
+  <div class="seg" role="group" aria-label="Bhasha"><button id="l-hi" aria-pressed="true">हिंदी / Hinglish</button><button id="l-en" aria-pressed="false">English</button></div>
+</section>
+<div class="row"><input id="txt" aria-label="Yahan likhkar bhi bata sakte hain" placeholder="Ya yahan likhein: Ramesh ko 500 udhaar diya"><button id="send" class="primary">Bhejo</button></div>
+<div id="samples"></div>
+<div id="hslot"><div id="panel" aria-live="polite"></div></div>
+<section class="stats" aria-label="Aaj ka hisaab">
+  <div class="stat"><span class="lab"><i data-ic="cart" data-s="16"></i>Aaj ki sale</span><b id="s-sale"></b></div>
+  <div class="stat"><span class="lab"><i data-ic="wallet" data-s="16"></i>Aaj ka kharcha</span><b id="s-exp"></b></div>
+  <div class="stat"><span class="lab"><i data-ic="book" data-s="16"></i>Kul udhaar baaki</span><b id="s-ud"></b></div>
+  <div class="stat"><span class="lab"><i data-ic="box" data-s="16"></i>Aaj ka stock</span><b id="s-stk"></b></div>
+</section>
+<nav class="tabs" aria-label="Sections">
+  <button data-go="sales"><span class="tile"><i data-ic="cart" data-s="22"></i></span><span>Sales<small>Bikri</small></span></button>
+  <button data-go="udhaar"><span class="tile"><i data-ic="book" data-s="22"></i></span><span>Udhaar<small>Baaki / wapas</small></span></button>
+  <button data-go="expenses"><span class="tile"><i data-ic="wallet" data-s="22"></i></span><span>Expenses<small>Kharcha</small></span></button>
+  <button data-go="inventory"><span class="tile"><i data-ic="box" data-s="22"></i></span><span>Inventory<small>Maal / stock</small></span></button>
+</nav>
+<div id="recent"></div>
+</div>
+<div class="view" id="v-page" hidden>
+  <button class="back" data-go="home"><i data-ic="back" data-s="20"></i> Home</button>
+  <div id="pslot"></div>
+  <div id="pbody"></div>
+</div>
+<footer>Aapka hisaab surakshit taur par dukaan ke database mein save hota hai.<br><button id="reset">Demo data wapas laayein</button></footer>
+</main>
+<dialog id="dlg"></dialog>
+<nav class="bnav" aria-label="Pages"><div>
+  <button data-go="home" aria-pressed="true"><i data-ic="home" data-s="22"></i><span>Home</span></button>
+  <button data-go="sales" aria-pressed="false"><i data-ic="cart" data-s="22"></i><span>Sales</span></button>
+  <button data-go="udhaar" aria-pressed="false"><i data-ic="book" data-s="22"></i><span>Udhaar</span></button>
+  <button data-go="expenses" aria-pressed="false"><i data-ic="wallet" data-s="22"></i><span>Expenses</span></button>
+  <button data-go="inventory" aria-pressed="false"><i data-ic="box" data-s="22"></i><span>Inventory</span></button>
+</div></nav>
 
-  <!-- Main Container -->
-  <main class="app-main">
-    <!-- Home View -->
-    <section id="v-home" class="page-view active">
-      <!-- Injected by js/pages/home.js -->
-    </section>
-
-    <!-- Subpage View (Dynamic router) -->
-    <section id="v-page" class="page-view">
-      <!-- Injected by router.js -->
-    </section>
-
-    <!-- Confirmation Overlay / Card -->
-    <div id="confirm-card-container"></div>
-
-    <!-- Dialog / Modal Container -->
-    <div id="dialog-container"></div>
-  </main>
-
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <a href="#home" class="bnav-item active" data-page="home">
-      <span class="bnav-icon">🏠</span>
-      <span class="bnav-label">होम</span>
-    </a>
-    <a href="#sales" class="bnav-item" data-page="sales">
-      <span class="bnav-icon">💰</span>
-      <span class="bnav-label">बिक्री</span>
-    </a>
-    <div class="bnav-mic-wrap">
-      <button id="voice-trigger-btn" class="mic-fab" aria-label="बोलो">
-        🎙️
-      </button>
-    </div>
-    <a href="#udhaar" class="bnav-item" data-page="udhaar">
-      <span class="bnav-icon">📒</span>
-      <span class="bnav-label">उधार</span>
-    </a>
-    <a href="#expenses" class="bnav-item" data-page="expenses">
-      <span class="bnav-icon">📉</span>
-      <span class="bnav-label">खर्च</span>
-    </a>
-  </nav>
-
-  <!-- Scripts -->
-  <script type="module" src="/js/app.js"></script>
-</body>
-</html>
+<script type="module" src="/js/app.js"></script></body></html>
